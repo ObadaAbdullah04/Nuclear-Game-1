@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 597c208f61b6fcb40b1e80fb283bd368, type: 3}
+  m_Name: QS_PowerRoom_Exchange
+  m_EditorClassIdentifier: 
+  questionSetId: qs_pr_exchange
+  title: "Power Room \u2014 Capsule Exchange"
+  questions:
+  - {fileID: 11400000, guid: 181f4ae210306824fadf5f46b86965a8, type: 2}
+  - {fileID: 11400000, guid: 18040e8239596eb4d9a93b4ca6021dfe, type: 2}
+  - {fileID: 11400000, guid: 6d4094a2804ea354aaf69c7f34a48fdf, type: 2}
+  advancesPhaseOnComplete: 0
+  phaseOnComplete: 0

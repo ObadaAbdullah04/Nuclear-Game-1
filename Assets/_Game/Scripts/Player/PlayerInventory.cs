@@ -1,19 +1,23 @@
 using UnityEngine;
-using UnityEngine.Events;
+using System.Collections.Generic;
+using System;
 
 public class PlayerInventory : MonoBehaviour
 {
-    // Singleton for easy access
     public static PlayerInventory Instance { get; private set; }
 
-    [Header("Current Equipment")]
-    public bool hasSuit = false;
-    public bool hasContainer = false;
-    public bool hasMeter = false;
+    // ── Collected Items ─────────────────────────────────────
+    private readonly HashSet<string> _collectedIds = new HashSet<string>();
 
-    [Header("Events")]
-    public UnityEvent OnInventoryUpdated; // UI listens to this!
-    public UnityEvent OnInventoryFilled;
+    // ── Loadout Config ──────────────────────────────────────
+    [Header("Power Room Loadout Requirements")]
+    [Tooltip("All items that must be collected to unlock the Power Room door.")]
+    [SerializeField] private List<InventoryItemData> requiredForPowerRoom;
+
+    // ── Events ──────────────────────────────────────────────
+    // Other UI components (HUD, dialogue) listen to these
+    public static event Action<InventoryItemData> OnItemCollected;
+    public static event Action OnLoadoutComplete;
 
     private void Awake()
     {
@@ -21,49 +25,57 @@ public class PlayerInventory : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void CollectItem(string itemType)
+    public bool HasItem(string itemId) => _collectedIds.Contains(itemId);
+
+    public bool HasItem(InventoryItemData item) => item != null && HasItem(item.itemId);
+
+
+    public void CollectItem(InventoryItemData item)
     {
-        switch (itemType)
+        if (item == null)
         {
-            case "Suit":
-                hasSuit = true;
-                Debug.Log("🥼 Hazmat Suit Equipped!");
-                break;
-            case "Container":
-                hasContainer = true;
-                Debug.Log("📦 Lead Container Acquired!");
-                break;
-            case "Meter":
-                hasMeter = true;
-                Debug.Log("📟 Survey Meter Calibrated!");
-                break;
-            default:
-                Debug.LogWarning($"Unknown item type: {itemType}");
-                break;
+            Debug.LogWarning("[Inventory] CollectItem called with null InventoryItemData.");
+            return;
         }
 
-        // Tell the UI to refresh
-        OnInventoryUpdated?.Invoke();
+        if (HasItem(item.itemId))
+        {
+            Debug.Log($"[Inventory] Already have: {item.displayName}");
+            return;
+        }
 
-        // Check if we have everything to unlock the final room
+        _collectedIds.Add(item.itemId);
+        Debug.Log($"[Inventory]  Collected: {item.displayName}");
+
+        OnItemCollected?.Invoke(item);
+        EventBus.Publish(new ItemPickedUpEvent { Item = item });
+
+        // Phase advance baked into the item SO itself
+        if (item.advancesPhaseOnPickup)
+            GameManager.Instance.CompletePhase(item.phaseOnPickup);
+
         CheckLoadout();
     }
 
+    // ── Private ─────────────────────────────────────────────
+
     private void CheckLoadout()
     {
-        if (!hasSuit && hasContainer && hasMeter)
+        if (requiredForPowerRoom == null || requiredForPowerRoom.Count == 0) return;
+
+        foreach (var required in requiredForPowerRoom)
         {
-            Debug.Log("Power Room Access Granted.");
-            GameManager.Instance.CompletePhase(GamePhase.PowerRoom); // Unlocks the final door
-            OnInventoryFilled?.Invoke();
+            if (!HasItem(required.itemId))
+            {
+                Debug.Log($"[Inventory] Still need: {required.displayName}");
+                return; // Missing at least one item, stop checking
+            }
         }
-        else if (hasSuit && hasContainer && hasMeter)
-        {
-            Debug.Log("✅ ALL GEAR COLLECTED. Power Room Access Granted.");
-            GameManager.Instance.CompletePhase(GamePhase.PowerRoom); // Unlocks the final door
-            OnInventoryFilled?.Invoke();
-        }
-        else
-            Debug.Log("⚠️ You Must Collect All Gear.");
+
+        // All required items collected
+        Debug.Log("[Inventory]  Full loadout! Power Room access granted.");
+        OnLoadoutComplete?.Invoke();
+        EventBus.Publish(new LoadoutCompleteEvent());
+        GameManager.Instance.CompletePhase(GamePhase.PowerRoom);
     }
 }

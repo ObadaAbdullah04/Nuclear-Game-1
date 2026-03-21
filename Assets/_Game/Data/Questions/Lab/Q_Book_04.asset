@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44225756644dd4242829bfac6c681b2f, type: 3}
+  m_Name: Q_Book_04
+  m_EditorClassIdentifier: 
+  questionText: Which radiation protection principle reduces exposure by minimizing
+    time near the source?
+  answers:
+  - Distance
+  - Shielding
+  - Time
+  - Reflection
+  correctAnswerIndex: 2
+  explanationText: The three core principles of radiation protection are Time, Distance,
+    and Shielding. Minimizing the time spent near a source directly reduces total
+    exposure.
+  pointValue: 100

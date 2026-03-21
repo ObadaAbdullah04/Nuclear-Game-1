@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c206fec53a8d574daa328172238d4d2, type: 3}
+  m_Name: book_page_3
+  m_EditorClassIdentifier: 
+  pageTitle: The Three Principles of Protection
+  bodyText: 'All radiation safety is built on three core principles:
+
+    
+
+    1.
+    TIME
+
+    Minimize the time spent near a radioactive source.
+
+    The less
+    time exposed, the lower your total dose.
+
+    
+
+    2. DISTANCE
+
+    Move
+    as far from the source as possible.
+
+    Radiation intensity decreases with
+    the square of distance.
+
+    Doubling your distance reduces exposure by 75%.
+
+    
+
+    3.
+    SHIELDING
+
+    Place dense material between yourself and the source.
+
+    Lead
+    is the most effective shield against gamma radiation
+
+    due to its high atomic
+    number and density.
+
+'
+  illustration: {fileID: 0}
+  narratorLineKey: 

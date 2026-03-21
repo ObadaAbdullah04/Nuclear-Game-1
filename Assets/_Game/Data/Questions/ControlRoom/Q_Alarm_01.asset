@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44225756644dd4242829bfac6c681b2f, type: 3}
+  m_Name: Q_Alarm_01
+  m_EditorClassIdentifier: 
+  questionText: What does it mean if the Power Room indicator turns red on the main
+    screen?
+  answers:
+  - Temperature is high
+  - Radiation level exceeds safety limits
+  - Camera malfunction
+  - Internet failure
+  correctAnswerIndex: 1
+  explanationText: A red indicator on the monitoring system means radiation levels
+    have exceeded the safe threshold and immediate containment action is required.
+  pointValue: 100

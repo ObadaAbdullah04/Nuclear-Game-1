@@ -1,25 +1,23 @@
 using UnityEngine;
+using System.Collections.Generic;
 
-// 1. Define the Phases strictly (No magic strings!)
-public enum GamePhase
-{
-    Start,
-    ControlRoom, // Phase 1
-    Lab,         // Phase 2
-    Storage,     // Phase 3
-    PowerRoom,   // Phase 4
-    Win          // Game Over
-}
-
-// 2. The ScriptableObject definition
-[CreateAssetMenu(fileName = "NewObjective", menuName = "GammaLeak/Objective Data")]
+[CreateAssetMenu(fileName = "Obj_New", menuName = "GammaLeak/Objective Data")]
 public class ObjectiveData : ScriptableObject
 {
-    [Header("Trigger Condition")]
+    [Header("Phase Link")]
     public GamePhase linkedPhase;
 
     [Header("UI Display")]
     public string objectiveTitle;
-    [TextArea(3, 5)] // Makes the box bigger in Inspector
+
+    [TextArea(2, 5)]
     public string objectiveDescription;
-} 
+
+    [Header("Sub-tasks (Optional)")]
+    [Tooltip("Shown as a checklist under the main description.")]
+    public List<string> subtasks;
+
+    [Header("Flags")]
+    [Tooltip("If true, this objective won't appear in the UI panel (e.g. Win/Fail states).")]
+    public bool isHidden = false;
+}

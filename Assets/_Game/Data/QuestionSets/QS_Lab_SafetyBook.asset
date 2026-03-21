@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 597c208f61b6fcb40b1e80fb283bd368, type: 3}
+  m_Name: QS_Lab_SafetyBook
+  m_EditorClassIdentifier: 
+  questionSetId: qs_lab_book
+  title: "Safety Manual \u2014 Knowledge Check"
+  questions:
+  - {fileID: 11400000, guid: 000e9ec549af85e4d95c35f73b691a82, type: 2}
+  - {fileID: 11400000, guid: ddbb9b0dafbbf7344be9307e7d404163, type: 2}
+  - {fileID: 11400000, guid: 3a69668d46e508d4a8d44d8210477c7c, type: 2}
+  - {fileID: 11400000, guid: 4d539cbff511af444a072101c2b76038, type: 2}
+  advancesPhaseOnComplete: 1
+  phaseOnComplete: 3

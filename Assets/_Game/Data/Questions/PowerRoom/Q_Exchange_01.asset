@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44225756644dd4242829bfac6c681b2f, type: 3}
+  m_Name: Q_Exchange_01
+  m_EditorClassIdentifier: 
+  questionText: Why does the radiation dose meter increase over time in the Power
+    Room?
+  answers:
+  - Because alarms are loud
+  - Because the player is increasing radiation exposure
+  - Because the room is hot
+  - Because of camera movement
+  correctAnswerIndex: 1
+  explanationText: The longer you remain near a radioactive source without adequate
+    shielding, the more radiation your body absorbs. Dose accumulates continuously
+    with time.
+  pointValue: 100
