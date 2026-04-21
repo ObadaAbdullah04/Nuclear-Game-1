@@ -21,6 +21,14 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private List<SoundEntry> soundLibrary = new();
     private Dictionary<string, SoundEntry> _soundMap;
 
+    // ── Required Sound Keys ─────────────────────────────────
+    // These keys are used by various systems. Make sure they exist in soundLibrary:
+    // - "button_click"   → QuestionSystemUI, InteractiveBook
+    // - "correct"        → QuestionSystemUI (correct answer)
+    // - "incorrect"      → QuestionSystemUI (wrong answer)
+    // - "door_open"      → AudioManager (door unlock event)
+    // - "item_pickup"    → AudioManager (item pickup event)
+
     // ── Audio Sources ────────────────────────────────────────
 
     [Header("Audio Sources")]

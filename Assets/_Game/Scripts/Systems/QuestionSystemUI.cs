@@ -78,6 +78,24 @@ public class QuestionSystemUI : MonoBehaviour
         ShowControlButtons(false, false, false);
     }
 
+    private void PlayButtonClickSound()
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX("button_click");
+    }
+
+    private void PlayCorrectSound()
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX("correct");
+    }
+
+    private void PlayIncorrectSound()
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX("incorrect");
+    }
+
     // ── Public API ──────────────────────────────────────────
 
     public void StartQuestionSet(QuestionSet set, Action<int, int> onComplete = null)
@@ -183,6 +201,7 @@ public class QuestionSystemUI : MonoBehaviour
             feedbackText.text  = $"Correct!\n\n{q.explanationText}";
             feedbackText.color = correctColor;
             ShowControlButtons(true, true, false);
+            PlayCorrectSound();
         }
         else
         {
@@ -192,6 +211,7 @@ public class QuestionSystemUI : MonoBehaviour
                 : $"Incorrect. Try again.";
             feedbackText.color = wrongColor;
             ShowControlButtons(false, true, true);
+            PlayIncorrectSound();
         }
 
         feedbackText.gameObject.SetActive(true);
@@ -202,6 +222,7 @@ public class QuestionSystemUI : MonoBehaviour
 
     private void OnContinueClicked()
     {
+        PlayButtonClickSound();
         _currentIndex++;
         SaveProgress();
         ShowCurrentQuestion();
@@ -209,12 +230,14 @@ public class QuestionSystemUI : MonoBehaviour
 
     private void OnRetryClicked()
     {
+        PlayButtonClickSound();
         // Reset answer button colors before replaying
         ShowCurrentQuestion();
     }
 
     private void OnExitClicked()
     {
+        PlayButtonClickSound();
         SaveProgress();
         questionPanel.SetActive(false);
 

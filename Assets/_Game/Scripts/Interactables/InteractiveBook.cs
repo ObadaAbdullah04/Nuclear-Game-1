@@ -59,6 +59,12 @@ public class InteractiveBook : MonoBehaviour, IInteractable
         closeButton?.onClick.AddListener(CloseBook);
     }
 
+    private void PlayButtonClickSound()
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX("button_click");
+    }
+
     // ── IInteractable ───────────────────────────────────────
 
     public void Interact()
@@ -132,6 +138,7 @@ public class InteractiveBook : MonoBehaviour, IInteractable
 
     public void NextPage()
     {
+        PlayButtonClickSound();
         if (_currentPageIndex < pages.Count - 1)
         {
             _currentPageIndex++;
@@ -141,6 +148,7 @@ public class InteractiveBook : MonoBehaviour, IInteractable
 
     public void PreviousPage()
     {
+        PlayButtonClickSound();
         if (_currentPageIndex > 0)
         {
             _currentPageIndex--;
@@ -150,6 +158,7 @@ public class InteractiveBook : MonoBehaviour, IInteractable
 
     public void CloseBook()
     {
+        PlayButtonClickSound();
         if (!_isOpen) return;
         _isOpen = false;
 
