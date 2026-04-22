@@ -20,7 +20,6 @@ public class RemoteController : MonoBehaviour, IInteractable
     {
         if (!CanInteract()) return;
         PlayerInventory.Instance.CollectItem(itemData);
-        // ItemPickedUpEvent is published by PlayerInventory.CollectItem
         Destroy(gameObject);
     }
 

@@ -16,6 +16,8 @@ public class NarratorSystem : MonoBehaviour
     [SerializeField] private TextMeshProUGUI     subtitleText;
     [Tooltip("Speed of typewriter reveal (characters per second).")]
     [SerializeField] private float               typewriterSpeed = 40f;
+    [Tooltip("Sound played for each character typed.")]
+    [SerializeField] private AudioClip           typewriterClip;
 
     [Header("All Narrator Lines")]
     [Tooltip("Drag every NarratorLineData SO here.")]
@@ -46,6 +48,12 @@ public class NarratorSystem : MonoBehaviour
         if (Instance == null) Instance = this;
         else { Destroy(gameObject); return; }
 
+        if (narratorSource != null)
+        {
+            narratorSource.loop = false; // Voice lines should not loop
+            narratorSource.playOnAwake = false;
+        }
+
         _lineMap = new Dictionary<string, NarratorLineData>();
         if (allLines != null)
             foreach (var line in allLines)
@@ -71,6 +79,13 @@ public class NarratorSystem : MonoBehaviour
 
     private void OnPhaseChanged(PhaseChangedEvent e)
     {
+        // Stop any current talking if game ends
+        if (e.NewPhase == GamePhase.Win || e.NewPhase == GamePhase.Fail)
+        {
+            StopNarrator();
+            return;
+        }
+
         var entry = phaseLines?.FirstOrDefault(p => p.phase == e.NewPhase);
         if (entry != null && !string.IsNullOrEmpty(entry.lineKey))
             Speak(entry.lineKey, interruptible: false);
@@ -137,10 +152,53 @@ public class NarratorSystem : MonoBehaviour
             subtitlePanel.SetActive(true);
             subtitleText.text = "";
 
-            foreach (char c in line.subtitleText)
+            // Sanitize text: replace all newlines with spaces to keep it on one line
+            string cleanText = line.subtitleText.Replace("\n", " ").Replace("\r", " ");
+
+            // Start looping typewriter sound if clip is assigned
+            bool isTypingSoundPlaying = false;
+            if (typewriterClip != null && narratorSource != null)
+            {
+                // We use a second temporary source or just PlayOneShot isn't enough for loops
+                // To keep it simple and clean, we'll toggle the loop on the narratorSource 
+                // but ONLY if it's not currently playing a voice clip. 
+                // Better yet, we just trigger it and stop it manually.
+                isTypingSoundPlaying = true;
+                narratorSource.PlayOneShot(typewriterClip, 0.2f); 
+            }
+
+            foreach (char c in cleanText)
             {
                 subtitleText.text += c;
+
+                // If using a long clip, we don't need to trigger it every character.
+                // But we need to make sure the audio is playing.
+                if (typewriterClip != null && !narratorSource.isPlaying && isTypingSoundPlaying)
+                {
+                     narratorSource.PlayOneShot(typewriterClip, 0.2f);
+                }
+
                 yield return new WaitForSeconds(1f / typewriterSpeed);
+            }
+
+            // Stop typing sound effect immediately after text is done
+            isTypingSoundPlaying = false;
+            if (typewriterClip != null)
+            {
+                // We stop the source to cut the typing sound, 
+                // then resume the narrator voice if it's still supposed to be playing
+                narratorSource.Stop();
+                
+                // Re-sync narrator voice if it has more audio left
+                if (line.audioClip != null)
+                {
+                    float progress = (cleanText.Length / typewriterSpeed);
+                    if (progress < line.audioClip.length)
+                    {
+                        narratorSource.time = progress;
+                        narratorSource.Play();
+                    }
+                }
             }
         }
 

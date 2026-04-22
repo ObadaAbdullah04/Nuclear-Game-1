@@ -12,13 +12,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c206fec53a8d574daa328172238d4d2, type: 3}
   m_Name: book_page_2
   m_EditorClassIdentifier: 
-  pageTitle: Why Is Gamma Radiation Dangerous?
-  bodyText: "Gamma rays pass through the human body and interact with cells,\r\nbreaking
-    chemical bonds in DNA and damaging tissue.\r\n\r\nShort-term effects of high
-    exposure include:\n\r\n    \u2022 Radiation sickness (nausea, fatigue, hair loss)\r\n   
-    \u2022 Burns and organ damage\r\n    \u2022 Potentially fatal at doses above
-    4,000 mSv\r\n\r\nLong-term effects include significantly increased cancer risk.\r\n\r\n   
-    Leaks can occur from:\r\n    \u2022 Cracked radioactive capsules\r\n    \u2022
-    Failed shielding systems\r\n    \u2022 Improper storage of radioactive materials\r\n"
+  pageTitle: Safety Protocols & Mission Gear
+  bodyText: 'The Three Pillars of Safety
+
+    TIME: Minimize time spent near a source
+    to lower your total dose.
+
+
+    DISTANCE: Move away. Doubling your distance reduces
+    exposure by 75% (Inverse Square Law).
+
+
+    SHIELDING: Use dense material. Lead
+    is the most effective shield against gamma rays.
+
+
+    Required Equipment for
+    Power Room Entry
+
+    WARNING: Entry without all four items results in lethal
+    exposure.
+
+
+    HAZMAT SUIT: Reduces direct contamination. Mandatory for entry.
+
+
+    LEAD
+    CONTAINER: Blocks gamma radiation during the transport of broken capsules.
+
+
+    REPLACEMENT
+    CAPSULE: The intact unit used to restore the system. Handle with care.
+
+
+    REMOTE
+    MANIPULATORS: Essential for handling materials at a distance. Never touch a source
+    with bare hands.'
   illustration: {fileID: 0}
   narratorLineKey: 

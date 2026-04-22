@@ -5,11 +5,11 @@ using TMPro;
 public class DosimeterHUD : MonoBehaviour
 {
     [Header("Health")]
-    [SerializeField] private Image           healthBarFill;
+    [SerializeField] private Slider          healthSlider;
     [SerializeField] private TextMeshProUGUI healthValueText;
 
     [Header("Dose")]
-    [SerializeField] private Image           doseBarFill;
+    [SerializeField] private Slider          doseSlider;
     [SerializeField] private TextMeshProUGUI doseValueText;
     [SerializeField] private TextMeshProUGUI doseStatusText;
     [SerializeField] private Image           dosimeterIcon;
@@ -56,25 +56,34 @@ public class DosimeterHUD : MonoBehaviour
         float healthPercent = e.MaxHealth > 0f ? e.CurrentHealth / e.MaxHealth : 0f;
         _dosePercent        = e.MaxDose  > 0f ? e.CurrentDose  / e.MaxDose  : 0f;
 
-        // ── Health Bar ──────────────────────────────────────
-        if (healthBarFill)
+        // ── Health Slider ──────────────────────────────────────
+        if (healthSlider)
         {
-            healthBarFill.fillAmount = healthPercent;
-            healthBarFill.color      = healthColor;
+            healthSlider.value = healthPercent;
+            // Optionally color the fill image if assigned
+            if (healthSlider.fillRect != null)
+            {
+                Image fill = healthSlider.fillRect.GetComponent<Image>();
+                if (fill) fill.color = healthColor;
+            }
         }
 
         if (healthValueText)
             healthValueText.text = $"HP  {Mathf.CeilToInt(e.CurrentHealth)}";
 
-        // ── Dose Bar ────────────────────────────────────────
-        if (doseBarFill)
+        // ── Dose Slider ────────────────────────────────────────
+        if (doseSlider)
         {
-            doseBarFill.fillAmount = _dosePercent;
-            doseBarFill.color      = DoseColor(_dosePercent);
+            doseSlider.value = _dosePercent;
+            if (doseSlider.fillRect != null)
+            {
+                Image fill = doseSlider.fillRect.GetComponent<Image>();
+                if (fill) fill.color = DoseColor(_dosePercent);
+            }
         }
 
         if (doseValueText)
-            doseValueText.text = $"{Mathf.RoundToInt(e.CurrentDose)} mSv";
+            doseValueText.text = $"{e.CurrentDose:F2} mSv";
 
         // ── Status Text ─────────────────────────────────────
         if (doseStatusText)

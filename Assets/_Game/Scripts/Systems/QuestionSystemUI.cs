@@ -78,22 +78,9 @@ public class QuestionSystemUI : MonoBehaviour
         ShowControlButtons(false, false, false);
     }
 
-    private void PlayButtonClickSound()
+    private void Start()
     {
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.PlaySFX("button_click");
-    }
-
-    private void PlayCorrectSound()
-    {
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.PlaySFX("correct");
-    }
-
-    private void PlayIncorrectSound()
-    {
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.PlaySFX("incorrect");
+        // Panel initialization is handled in Awake
     }
 
     // ── Public API ──────────────────────────────────────────
@@ -106,6 +93,8 @@ public class QuestionSystemUI : MonoBehaviour
             onComplete?.Invoke(0, 0);
             return;
         }
+
+        Debug.Log($"[QuestionSystemUI] Starting Set: {set.questionSetId}");
 
         _currentSet   = set;
         _onComplete   = onComplete;
@@ -121,6 +110,9 @@ public class QuestionSystemUI : MonoBehaviour
             _onComplete?.Invoke(_score, _correctCount);
             return;
         }
+
+        // Ensure player is frozen if not already (e.g. if started directly without zoom)
+        EventBus.Publish(new PlayerFrozenEvent { IsFrozen = true });
 
         questionPanel.SetActive(true);
         ShowCurrentQuestion();
@@ -201,7 +193,6 @@ public class QuestionSystemUI : MonoBehaviour
             feedbackText.text  = $"Correct!\n\n{q.explanationText}";
             feedbackText.color = correctColor;
             ShowControlButtons(true, true, false);
-            PlayCorrectSound();
         }
         else
         {
@@ -211,8 +202,9 @@ public class QuestionSystemUI : MonoBehaviour
                 : $"Incorrect. Try again.";
             feedbackText.color = wrongColor;
             ShowControlButtons(false, true, true);
-            PlayIncorrectSound();
         }
+
+        EventBus.Publish(new QuestionAnsweredEvent { IsCorrect = isCorrect });
 
         feedbackText.gameObject.SetActive(true);
         if (scoreText) scoreText.text = $"Score: {_score}";
@@ -222,7 +214,6 @@ public class QuestionSystemUI : MonoBehaviour
 
     private void OnContinueClicked()
     {
-        PlayButtonClickSound();
         _currentIndex++;
         SaveProgress();
         ShowCurrentQuestion();
@@ -230,27 +221,26 @@ public class QuestionSystemUI : MonoBehaviour
 
     private void OnRetryClicked()
     {
-        PlayButtonClickSound();
         // Reset answer button colors before replaying
         ShowCurrentQuestion();
     }
+private void OnExitClicked()
+{
+    SaveProgress();
+    questionPanel.SetActive(false);
+    EventBus.Publish(new PlayerFrozenEvent { IsFrozen = false });
 
-    private void OnExitClicked()
-    {
-        PlayButtonClickSound();
-        SaveProgress();
-        questionPanel.SetActive(false);
+    if (ZoomController.Instance != null)
+        ZoomController.Instance.ZoomOut();
+}
 
-        if (ZoomController.Instance != null)
-            ZoomController.Instance.ZoomOut();
-    }
+private void FinishSet()
+{
+    SaveProgress(markComplete: true);
+    questionPanel.SetActive(false);
+    EventBus.Publish(new PlayerFrozenEvent { IsFrozen = false });
 
-    private void FinishSet()
-    {
-        SaveProgress(markComplete: true);
-        questionPanel.SetActive(false);
-
-        float pct   = (float)_correctCount / _currentSet.questions.Count * 100f;
+    float pct   = (float)_correctCount / _currentSet.questions.Count * 100f;
         bool passed = pct >= passingScorePercent;
 
         if (_currentSet.advancesPhaseOnComplete)

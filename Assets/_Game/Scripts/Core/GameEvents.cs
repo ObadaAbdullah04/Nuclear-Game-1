@@ -30,6 +30,11 @@ public struct LoadoutCompleteEvent { }
 
 // --- Questions ---
 
+public struct QuestionAnsweredEvent
+{
+    public bool IsCorrect;
+}
+
 public struct QuestionSetCompletedEvent
 {
     public string QuestionSetId;
@@ -52,7 +57,12 @@ public struct ZoomReleasedEvent { }
 
 // --- Doors ---
 
-public struct DoorUnlockedEvent
+public struct DoorOpenedEvent
+{
+    public string DoorId;
+}
+
+public struct DoorClosedEvent
 {
     public string DoorId;
 }
@@ -66,6 +76,7 @@ public struct TimerWarningEvent
 public struct RadiationDamageEvent
 {
     public float DamagePerSecond;
+    public bool  IgnoreProtection; // If true, suit protection is bypassed
 }
 
 public struct HealthChangedEvent

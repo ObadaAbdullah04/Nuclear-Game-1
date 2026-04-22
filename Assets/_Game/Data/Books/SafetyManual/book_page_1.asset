@@ -12,13 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c206fec53a8d574daa328172238d4d2, type: 3}
   m_Name: book_page_1
   m_EditorClassIdentifier: 
-  pageTitle: What is Gamma Radiation?
-  bodyText: "Gamma radiation is a high-energy, invisible form of electromagnetic\r\nradiation
-    produced by radioactive substances.\r\n\r\nUnlike alpha or beta particles, gamma
-    rays have no mass or charge,\r\nallowing them to penetrate most materials \u2014
-    including the human body.\r\n\r\nAlthough invisible, gamma radiation is often
-    represented as GREEN\r\non monitoring systems and warning screens for easy identification.\r\n\r\nGamma
-    radiation is detected using devices called Geiger counters,\r\nwhich measure
-    the rate of ionizing particles per unit time (CPM).\r\n"
+  pageTitle: Understanding Gamma Radiation & Risks
+  bodyText: "What is Gamma Radiation?\nGamma radiation is a high-energy, invisible
+    form of electromagnetic radiation. Unlike alpha or beta particles, gamma rays
+    have no mass or charge, allowing them to penetrate most materials\u2014including
+    the human body.\n\nDetection: Use Geiger counters to measure ionizing particles
+    (CPM).\n\nVisual ID: Represented as GREEN on monitoring screens for easy identification.\n\nHealth
+    Risks\nGamma rays pass through the body and interact with cells, breaking chemical
+    bonds in DNA and damaging tissue.\n\nShort-Term: Radiation sickness (nausea,
+    fatigue, hair loss), burns, and organ damage. Doses above 4,000 mSv are potentially
+    fatal.\n\nLong-Term: Significantly increased cancer risk.\n\nLeak Causes: Cracked
+    radioactive capsules, failed shielding, or improper storage."
   illustration: {fileID: 0}
   narratorLineKey: 

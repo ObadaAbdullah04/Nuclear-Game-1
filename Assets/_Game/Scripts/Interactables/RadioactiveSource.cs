@@ -23,12 +23,46 @@ public class RadioactiveSource : MonoBehaviour, IInteractable
     [Tooltip("Optional: a different sprite shown briefly after grab (e.g. manipulator holding it).")]
     [SerializeField] private GameObject heldVisual;
 
+    [Header("Audio")]
+    [Tooltip("Optional: looping audio source for proximity hum.")]
+    [SerializeField] private AudioSource proximitySource;
+    [SerializeField] private float maxSoundRange = 5f;
+    [SerializeField] private float maxVolume = 0.5f;
+
     private bool _retrieved = false;
+    private Transform _playerTransform;
 
     private void Awake()
     {
         if (zoomTarget == null) zoomTarget = transform;
         if (heldVisual != null) heldVisual.SetActive(false);
+
+        // Find player for proximity sound
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player) _playerTransform = player.transform;
+
+        if (proximitySource != null)
+        {
+            proximitySource.loop = true;
+            proximitySource.volume = 0;
+            proximitySource.Play();
+        }
+    }
+
+    private void Update()
+    {
+        if (_retrieved || _playerTransform == null || proximitySource == null) return;
+
+        float dist = Vector3.Distance(transform.position, _playerTransform.position);
+        if (dist < maxSoundRange)
+        {
+            float pct = 1f - (dist / maxSoundRange);
+            proximitySource.volume = pct * maxVolume;
+        }
+        else
+        {
+            proximitySource.volume = 0;
+        }
     }
 
     // ── IInteractable ───────────────────────────────────────
@@ -75,6 +109,10 @@ public class RadioactiveSource : MonoBehaviour, IInteractable
     {
         if (_retrieved) return;
         _retrieved = true;
+
+        if (proximitySource != null) proximitySource.Stop();
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX("capsule_retrieve");
 
         // Visual feedback: hide capsule, show held state briefly
         if (visualModel) visualModel.SetActive(false);

@@ -15,10 +15,45 @@ public class PlayerAnimation : MonoBehaviour
     private static readonly int InputY = Animator.StringToHash("InputY");
     private static readonly int IsMoving = Animator.StringToHash("IsMoving");
 
+    [Header("Suit Visuals")]
+    [SerializeField] private Color suitColor = Color.yellow;
+    private SpriteRenderer _spriteRenderer;
+    private static readonly int HasSuit = Animator.StringToHash("HasSuit");
+
     private void Awake()
     {
         _animator = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody2D>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    private void OnEnable()
+    {
+        EventBus.Subscribe<ItemPickedUpEvent>(OnItemPickedUp);
+    }
+
+    private void OnDisable()
+    {
+        EventBus.Unsubscribe<ItemPickedUpEvent>(OnItemPickedUp);
+    }
+
+    private void OnItemPickedUp(ItemPickedUpEvent e)
+    {
+        if (e.Item.itemId == "suit")
+        {
+            UpdateSuitVisuals(true);
+        }
+    }
+
+    private void UpdateSuitVisuals(bool equipped)
+    {
+        if (_animator) _animator.SetBool(HasSuit, equipped);
+        
+        // Simple color swap as requested
+        if (_spriteRenderer)
+        {
+            _spriteRenderer.color = equipped ? suitColor : Color.white;
+        }
     }
 
     private void Update()

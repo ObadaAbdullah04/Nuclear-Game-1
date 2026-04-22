@@ -20,6 +20,8 @@ public class ContainmentUnit : MonoBehaviour, IInteractable
 
     private bool _secured = false;
 
+   [SerializeField] private GameObject WinPNL;
+
     // ── IInteractable ───────────────────────────────────────
 
     public void Interact()
@@ -57,12 +59,14 @@ public class ContainmentUnit : MonoBehaviour, IInteractable
                 postContainmentQuestions,
                 onComplete: (score, correct) =>
                 {
+                    try { WinPNL.SetActive(true); } catch { }
                     GameManager.Instance.WinGame();
                     Debug.Log("[ContainmentUnit]  Mission complete.");
                 });
         }
         else
         {
+            try { WinPNL.SetActive(true); } catch { }
             GameManager.Instance.WinGame();
             Debug.Log("[ContainmentUnit]  Mission complete.");
         }

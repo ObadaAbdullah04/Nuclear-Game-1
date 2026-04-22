@@ -1,5 +1,6 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MissionTimer : MonoBehaviour
 {
@@ -10,30 +11,32 @@ public class MissionTimer : MonoBehaviour
     [SerializeField] private float totalSeconds = 600f;
 
     [Tooltip("Seconds remaining when yellow warning triggers.")]
-    [SerializeField] private float warningThreshold = 120f;
+    [SerializeField] private float warningThreshold = 30f;
 
     [Tooltip("Seconds remaining when red critical triggers.")]
-    [SerializeField] private float criticalThreshold = 30f;
+    [SerializeField] private float criticalThreshold = 15f;
 
     [Tooltip("If true, timer pauses while player is frozen (dialogue, questions, zoom). " +
              "Set false for harder mode — radiation doesn't wait.")]
-    [SerializeField] private bool pauseWhileFrozen = false;
+    [SerializeField] private bool pauseWhileFrozen = true;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI timerText;
-    [SerializeField] private Color normalColor   = Color.white;
-    [SerializeField] private Color warningColor  = Color.yellow;
+    [SerializeField] private Color normalColor = Color.white;
+    [SerializeField] private Color warningColor = Color.yellow;
     [SerializeField] private Color criticalColor = Color.red;
 
     // ── Runtime ─────────────────────────────────────────────
 
     private float _remaining;
-    private bool  _isRunning    = false;
-    private bool  _isFrozen     = false;
-    private bool  _warningFired = false;
+    private bool _isRunning = false;
+    private bool _isFrozen = false;
+    private bool _warningFired = false;
 
     public float RemainingSeconds => _remaining;
-    public bool  IsRunning        => _isRunning;
+    public bool IsRunning => _isRunning;
+
+    [SerializeField] private GameObject LosePNL;
 
     // ── Lifecycle ───────────────────────────────────────────
 
@@ -61,15 +64,17 @@ public class MissionTimer : MonoBehaviour
     {
         switch (e.NewPhase)
         {
-            // Timer starts the moment player enters the Control Room
             case GamePhase.ControlRoom:
                 StartTimer();
                 break;
 
-            // Timer stops when game ends either way
             case GamePhase.Win:
+                StopTimer();
+                break;
+
             case GamePhase.Fail:
                 StopTimer();
+                if (LosePNL != null) LosePNL.SetActive(true);
                 break;
         }
     }
@@ -83,16 +88,19 @@ public class MissionTimer : MonoBehaviour
 
     public void StartTimer()
     {
-        _remaining    = totalSeconds;
-        _isRunning    = true;
+        _remaining = totalSeconds;
+        _isRunning = true;
         _warningFired = false;
         UpdateTimerUI();
+
         Debug.Log($"[MissionTimer] ⏱ Started. {totalSeconds}s on the clock.");
     }
 
-    public void StopTimer() => _isRunning = false;
+    public void StopTimer()
+    {
+        _isRunning = false;
+    }
 
-    /// <summary>Add bonus time (e.g., reward for perfect quiz score).</summary>
     public void AddTime(float seconds)
     {
         _remaining = Mathf.Min(_remaining + seconds, totalSeconds);
@@ -121,7 +129,13 @@ public class MissionTimer : MonoBehaviour
             UpdateTimerUI();
 
             EventBus.Publish(new MissionFailedEvent());
-            GameManager.Instance.FailGame();
+            
+            // Trigger delayed death so player sees the timer at 00:00 for a moment
+            if (PlayerHealth.Instance != null)
+                PlayerHealth.Instance.DieWithDelay(1.0f);
+            else
+                GameManager.Instance.FailGame();
+
             Debug.Log("[MissionTimer]  Time expired. Mission failed.");
             return;
         }
@@ -131,6 +145,14 @@ public class MissionTimer : MonoBehaviour
 
     // ── UI ──────────────────────────────────────────────────
 
+    public void Reset()
+    {
+        if (Application.isPlaying)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
     private void UpdateTimerUI()
     {
         if (timerText == null) return;
@@ -139,8 +161,8 @@ public class MissionTimer : MonoBehaviour
         int seconds = Mathf.FloorToInt(_remaining % 60f);
         timerText.text = $"{minutes:00}:{seconds:00}";
 
-        if (_remaining <= criticalThreshold)       timerText.color = criticalColor;
-        else if (_remaining <= warningThreshold)   timerText.color = warningColor;
-        else                                       timerText.color = normalColor;
+        if (_remaining <= criticalThreshold) timerText.color = criticalColor;
+        else if (_remaining <= warningThreshold) timerText.color = warningColor;
+        else timerText.color = normalColor;
     }
 }

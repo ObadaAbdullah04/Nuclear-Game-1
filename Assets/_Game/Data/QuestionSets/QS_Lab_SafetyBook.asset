@@ -17,7 +17,5 @@ MonoBehaviour:
   questions:
   - {fileID: 11400000, guid: 000e9ec549af85e4d95c35f73b691a82, type: 2}
   - {fileID: 11400000, guid: ddbb9b0dafbbf7344be9307e7d404163, type: 2}
-  - {fileID: 11400000, guid: 3a69668d46e508d4a8d44d8210477c7c, type: 2}
-  - {fileID: 11400000, guid: 4d539cbff511af444a072101c2b76038, type: 2}
   advancesPhaseOnComplete: 1
   phaseOnComplete: 3

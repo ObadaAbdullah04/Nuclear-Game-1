@@ -61,7 +61,19 @@ public class DoorController : MonoBehaviour, IInteractable
         if (doorVisuals)  doorVisuals.SetActive(false);
         if (doorCollider) doorCollider.enabled = false;
 
-        EventBus.Publish(new DoorUnlockedEvent { DoorId = doorId });
+        EventBus.Publish(new DoorOpenedEvent { DoorId = doorId });
         Debug.Log($"[Door] '{doorId}' opened.");
+    }
+
+    public void CloseDoor()
+    {
+        if (!_isOpen) return;
+        _isOpen = false;
+
+        if (doorVisuals)  doorVisuals.SetActive(true);
+        if (doorCollider) doorCollider.enabled = true;
+
+        EventBus.Publish(new DoorClosedEvent { DoorId = doorId });
+        Debug.Log($"[Door] '{doorId}' closed.");
     }
 }
